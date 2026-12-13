@@ -146,3 +146,67 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(104,117,139,.13),transpar
  .trust-row{gap:12px;align-items:flex-start;flex-direction:column}.trust-row div{gap:17px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.terminal-cursor{animation:none}.terminal-lines p{animation:none}}
+
+/* V1.0.4 — refined monochrome glass system */
+:root{--bg:#050607;--line:rgba(245,247,250,.15);--text:#f5f6f8;--muted:#a1a5ad;--font:var(--font-jakarta)}
+html,body{background-color:#050607;color:#f4f5f7}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(220,225,235,.09),transparent 42%),linear-gradient(180deg,#08090c 0%,#050607 65%,#090a0d 100%);font-family:var(--font-jakarta),Inter,Arial,sans-serif;letter-spacing:-.01em}
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+button,a,input,summary{-webkit-tap-highlight-color:transparent}
+button:focus,button:focus-visible,a:focus,a:focus-visible,input:focus,input:focus-visible,summary:focus{outline:none!important;box-shadow:none}
+button{touch-action:manipulation}
+.glass{background:linear-gradient(145deg,rgba(83,88,98,.78),rgba(31,34,41,.91));border:1px solid rgba(239,242,248,.19);box-shadow:0 18px 48px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.17),inset 0 -1px rgba(255,255,255,.035);backdrop-filter:blur(34px) saturate(115%);-webkit-backdrop-filter:blur(34px) saturate(115%)}
+.nav,.admin-topbar{background:linear-gradient(115deg,rgba(68,73,83,.91),rgba(30,33,40,.96));border-color:rgba(244,246,250,.2)}
+.brand-mark,.feature-icon,.welcome-icon,.empty-icon,.empty-art{background:linear-gradient(145deg,rgba(238,241,247,.18),rgba(143,150,163,.10));border-color:rgba(238,242,249,.2);color:#eef0f4}
+.brand-muted,.eyebrow,.eyebrow-version,.admin-live,.admin-version,.metric-top svg,.card-heading>svg,.spec-list svg,.health-orb,.feature-icon,.trust-row svg,.step>span:first-child,.step>svg,.faq-list summary svg,.admin-footer a,.outline-action svg{color:#e0e3e9}
+.eyebrow-version,.admin-version,.coming-label,.session-title span,.status-pill,.step-pending{background:rgba(235,239,246,.10);border:1px solid rgba(238,241,247,.13);color:#d7dbe2}
+.button{background:linear-gradient(120deg,#f5f6f8,#c9cdd5);border:1px solid rgba(255,255,255,.65);color:#111318;box-shadow:0 8px 25px rgba(255,255,255,.09)}
+.button-ghost,.outline-action{background:linear-gradient(145deg,rgba(91,96,106,.48),rgba(39,42,49,.76));border:1px solid rgba(239,242,248,.2);color:#eceef2;box-shadow:none}
+.hero h1 span,.section-heading h2 span,.how-copy h2 span,.console-welcome h1 span,.admin-heading h1 span{background:linear-gradient(100deg,#f3f4f6,#bfc4ce 58%,#f7f7f8);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:76px 0 52px}
+.hero-copy{width:100%;text-align:center;display:flex;align-items:center;flex-direction:column}
+.hero-copy .eyebrow{justify-content:center;color:#d6d9df}
+.hero h1{font-size:clamp(54px,8vw,88px);letter-spacing:-.065em;line-height:1.02;margin:24px 0 18px}
+.hero-lead{max-width:650px;color:#b4b8c1;font-size:15px;line-height:1.9}
+.hero-cta{justify-content:center;margin-top:28px}
+.trust-row{border-color:rgba(240,243,248,.13);color:#9da2ac}
+.trust-row div span,.trust-row svg{color:#d9dce2}
+.feature-card,.how-panel,.steps{background:linear-gradient(145deg,rgba(72,77,87,.62),rgba(25,28,34,.9));border-color:rgba(238,241,247,.17)}
+.feature-card:hover{border-color:rgba(255,255,255,.32)}
+.feature-icon{background:rgba(235,239,246,.10)}
+.admin-page{background:transparent}
+.admin-topbar{position:relative;z-index:12}
+.admin-top-right{display:flex;align-items:center;gap:18px}
+.admin-live{color:#e0e3e9}
+.admin-live i,.live-dot{background:#e4e7ec;box-shadow:0 0 11px rgba(255,255,255,.45)}
+.more-button{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;border:1px solid rgba(245,247,250,.2);background:linear-gradient(145deg,rgba(238,241,247,.17),rgba(125,131,143,.09));color:#f1f2f5;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.more-button:hover,.more-button.is-open{background:rgba(245,247,250,.19);border-color:rgba(255,255,255,.34)}
+.admin-dropdown{position:relative;z-index:10;width:100%;margin:10px 0 0;padding:15px 18px;border-radius:17px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;background:linear-gradient(145deg,rgba(66,71,81,.97),rgba(24,27,34,.985));border:1px solid rgba(245,247,250,.2);box-shadow:0 22px 50px rgba(0,0,0,.52);backdrop-filter:blur(38px) saturate(110%);-webkit-backdrop-filter:blur(38px) saturate(110%)}
+.dropdown-group{min-width:0;padding:2px 8px}
+.dropdown-group+.dropdown-group{border-left:1px solid rgba(245,247,250,.12);padding-left:18px}
+.dropdown-group>small{display:block;padding:5px 9px 9px;color:#b9bec8;font-size:8px;letter-spacing:1.7px;font-weight:800;text-transform:uppercase}
+.dropdown-group>button{width:100%;min-height:39px;padding:0 9px;border:0;border-radius:9px;background:transparent;color:#f0f1f4;display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:11px;cursor:pointer;transition:background .16s ease}
+.dropdown-group>button:hover{background:rgba(255,255,255,.09)}
+.dropdown-group>button span{font-size:7px;letter-spacing:1px;padding:4px 6px;border-radius:5px;background:rgba(255,255,255,.1);color:#d7dbe2}
+.admin-heading h1 span{color:transparent}
+.admin-heading p,.metric-card>small,.spec-list span,.health-note,.health-status small,.activity-empty,.quick-actions>button span small{color:#aeb3bd}
+.metric-card,.infra-card,.activity-card,.quick-actions{background:linear-gradient(145deg,rgba(65,70,80,.76),rgba(25,28,35,.92));border-color:rgba(240,243,248,.17);box-shadow:0 14px 35px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.12)}
+.metric-top,.card-heading h2,.metric-card>strong,.spec-list b,.health-status b,.quick-actions>button span b{color:#f0f1f4}
+.spec-list>div{border-color:rgba(245,247,250,.11)}
+.health-orb{background:rgba(245,247,250,.1);border:1px solid rgba(245,247,250,.17)}
+.health-status .status-pill{color:#e4e6eb}
+.health-note{border-color:rgba(245,247,250,.12)}
+.outline-action{color:#f0f1f4}
+.quick-actions>button{border-color:rgba(245,247,250,.1)}
+.notice-bar{background:rgba(35,38,45,.98);border:1px solid rgba(255,255,255,.17);color:#f0f1f4;backdrop-filter:blur(30px)}
+.admin-footer{border-color:rgba(245,247,250,.12);color:#9298a3}
+.admin-footer i{background:#d8dce3}
+.admin-footer a{color:#d7dbe2}
+@media(max-width:700px){
+ .hero{padding:55px 0 40px;gap:0}.hero h1{font-size:clamp(47px,11vw,66px);letter-spacing:-.06em}
+ .hero-lead{font-size:13px;padding:0 8px}.hero-cta{gap:9px}
+ .admin-top-right{gap:12px}.admin-dropdown{grid-template-columns:1fr;gap:6px;padding:11px 12px;margin-top:9px}
+ .dropdown-group{padding:4px 2px}.dropdown-group+.dropdown-group{border-left:0;border-top:1px solid rgba(245,247,250,.12);padding:9px 2px 3px}
+ .dropdown-group>button{min-height:38px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
