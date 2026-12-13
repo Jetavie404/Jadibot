@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useState} from "react";
-import {Activity,ArrowDownRight,Bot,ChevronDown,CircleHelp,Cloud,Database,ExternalLink,HardDrive,Layers3,Server,ShieldCheck,Users,Zap,X} from "lucide-react";
+import {Activity,ArrowDownRight,Bot,ChevronDown,CircleHelp,Cloud,Database,ExternalLink,HardDrive,Layers3,Menu,Server,ShieldCheck,Users,Zap,X} from "lucide-react";
 const metrics=[["Total users","—","Data akun belum terhubung",Users],["Uptime","—","Menunggu monitoring server",Activity],["Premium accounts","—","Data langganan belum tersedia",ShieldCheck],["Premium bot users","—","Menunggu data bot",Bot],["Owner bots","—","Total bot milik owner",Layers3],["Total groups","—","Menunggu integrasi WhatsApp",Users]] as const;
 const menuGroups=[{title:"Server",items:["Pilih server","Beli server","Server aktif"]},{title:"Management",items:["Pengguna","Premium","Bot & grup"]},{title:"System",items:["Pengaturan","Dokumentasi","Bantuan"]}];
 function CpuIcon(){return <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3M9 9h6v6H9z"/></svg>}
