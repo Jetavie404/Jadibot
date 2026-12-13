@@ -13,7 +13,7 @@ const terminalSteps=[
  {kind:"success",text:"✓ Workspace configuration ready"},
  {kind:"command",text:"jetaviemd start"},
  {kind:"output",text:"Starting Jadibot preview runtime..."},
- {kind:"success",text:"✓ Preview running at http://localhost:3000"}
+ {kind:"success",text:"✓ Preview running at https://jadibot.roxylabs.my.id"}
 ];
 function TerminalDemo(){
  const [step,setStep]=useState(0);
