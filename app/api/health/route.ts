@@ -1,0 +1,1 @@
+import {NextResponse} from "next/server";export async function GET(){return NextResponse.json({name:"Jetavie404 Jadibot",status:"ok",version:"1.0.0",integrations:{whatsapp:"not-configured",database:"not-configured"}})}
