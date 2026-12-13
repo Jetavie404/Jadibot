@@ -14,6 +14,21 @@ export default function SupportChat(){
  const bottomRef=useRef<HTMLDivElement>(null);
 
  useEffect(()=>{
+  if(!open)return;
+  const previousHtml=document.documentElement.style.overflow;
+  const previousBody=document.body.style.overflow;
+  const previousOverscroll=document.body.style.overscrollBehavior;
+  document.documentElement.style.overflow="hidden";
+  document.body.style.overflow="hidden";
+  document.body.style.overscrollBehavior="none";
+  return()=>{
+   document.documentElement.style.overflow=previousHtml;
+   document.body.style.overflow=previousBody;
+   document.body.style.overscrollBehavior=previousOverscroll;
+  };
+ },[open]);
+
+ useEffect(()=>{
   try{
    const saved=localStorage.getItem(STORAGE_KEY);
    if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))setMessages(parsed)}
@@ -41,6 +56,7 @@ export default function SupportChat(){
   try{localStorage.removeItem(STORAGE_KEY)}catch{}
  }
  return <>
+  {open&&<div className="kyamz-scroll-guard" aria-hidden="true"/ >}
   {open&&<section className="kyamz-panel glass" role="dialog" aria-label="Chat dengan Kyamz" aria-modal="false">
    <header className="kyamz-head"><div className="kyamz-avatar"><Bot size={20}/></div><div className="kyamz-title"><b>Kyamz</b><span><i/> Jetavie404 Assistant · Preview</span></div><button className="kyamz-icon-button" onClick={clearChat} aria-label="Hapus riwayat chat" title="Hapus riwayat"><Trash2 size={16}/></button><button className="kyamz-icon-button" onClick={()=>setOpen(false)} aria-label="Tutup chat"><X size={18}/></button></header>
    <div className="kyamz-intro"><div className="kyamz-intro-icon"><ShieldCheck size={19}/></div><b>Halo! Aku Kyamz.</b><p>Tempat bertanya dan menyimpan percakapan bantuan Jetavie404. AI assistant sedang disiapkan.</p></div>
