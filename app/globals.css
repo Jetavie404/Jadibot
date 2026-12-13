@@ -239,3 +239,29 @@ button{touch-action:manipulation}
  .admin-drawer .dropdown-group>small{padding-bottom:5px}
  .admin-drawer .dropdown-group>button{min-height:34px}
 }
+
+/* Kyamz floating support chat */
+.kyamz-fab{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:80;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f4f5f7,#aeb4bf);border:1px solid rgba(255,255,255,.78);color:#111318;box-shadow:0 12px 38px rgba(0,0,0,.48),0 0 0 6px rgba(255,255,255,.045),inset 0 1px rgba(255,255,255,.9);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.kyamz-fab:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(0,0,0,.55),0 0 0 7px rgba(255,255,255,.07)}
+.kyamz-fab-label{position:absolute;right:70px;white-space:nowrap;padding:8px 11px;border-radius:10px;background:rgba(30,32,38,.96);border:1px solid rgba(255,255,255,.15);color:#f1f2f4;font-size:11px;font-weight:700;box-shadow:0 8px 25px #0006}
+.kyamz-panel{position:fixed;z-index:79;right:22px;bottom:calc(96px + env(safe-area-inset-bottom));width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 130px));min-height:360px;display:flex;flex-direction:column;overflow:hidden;border-radius:23px;background:linear-gradient(155deg,rgba(53,57,66,.985),rgba(15,17,22,.99));border:1px solid rgba(255,255,255,.2);box-shadow:0 28px 85px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.16);backdrop-filter:blur(38px) saturate(115%);-webkit-backdrop-filter:blur(38px) saturate(115%);animation:kyamzIn .2s ease both}
+.kyamz-head{flex:none;display:flex;align-items:center;gap:10px;padding:15px 14px;border-bottom:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035)}
+.kyamz-avatar{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.16);color:#f4f5f7}
+.kyamz-title{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}.kyamz-title b{font-size:13px;color:#f5f6f8}.kyamz-title span{font-size:10px;color:#aeb3bd}.kyamz-title span i{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#c9cdd4}
+.kyamz-icon-button{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:rgba(255,255,255,.055);color:#d9dce2;cursor:pointer}
+.kyamz-intro{flex:none;margin:13px 13px 7px;padding:13px;border-radius:15px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1)}
+.kyamz-intro-icon{width:30px;height:30px;display:grid;place-items:center;margin-bottom:8px;border-radius:9px;background:rgba(255,255,255,.1);color:#e8eaee}
+.kyamz-intro>b{font-size:12px;color:#f1f2f4}.kyamz-intro p{margin:5px 0 0;font-size:10px;line-height:1.65;color:#b5bac3}
+.kyamz-messages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:12px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.kyamz-message{max-width:88%;display:flex;flex-direction:column;gap:5px}.kyamz-message span{padding:10px 12px;border-radius:14px;font-size:11px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.kyamz-message small{font-size:9px;color:#9399a4;padding:0 4px}
+.kyamz-message.is-user{align-self:flex-end;align-items:flex-end}.kyamz-message.is-user span{background:linear-gradient(145deg,#e7e9ed,#c3c8d1);color:#17191e;border-bottom-right-radius:5px}
+.kyamz-message.is-assistant{align-self:flex-start}.kyamz-message.is-assistant span{background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.09);color:#e8eaee;border-bottom-left-radius:5px}
+.kyamz-form{flex:none;display:flex;gap:8px;padding:11px 12px;border-top:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.16)}
+.kyamz-form input{min-width:0;flex:1;height:42px;padding:0 13px;border-radius:12px;border:1px solid rgba(255,255,255,.14);outline:none!important;background:rgba(255,255,255,.07);color:#f3f4f6;font-size:12px;box-shadow:none!important}
+.kyamz-form input::placeholder{color:#9298a3}.kyamz-form input:focus{border-color:rgba(255,255,255,.26)}
+.kyamz-form button{width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:linear-gradient(145deg,#f2f3f5,#bdc2cb);color:#111318;cursor:pointer}.kyamz-form button:disabled{opacity:.4;cursor:not-allowed}
+.kyamz-foot{flex:none;padding:0 13px 10px;text-align:center;font-size:9px;color:#858c97;background:rgba(0,0,0,.16)}
+@keyframes kyamzIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.kyamz-fab{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px}.kyamz-fab-label{display:none}.kyamz-panel{right:10px;bottom:calc(84px + env(safe-area-inset-bottom));width:calc(100vw - 20px);height:min(590px,calc(100dvh - 112px));min-height:330px;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.kyamz-fab,.kyamz-panel{animation:none;transition:none}}
