@@ -1,12 +1,20 @@
 "use client";
 import Link from "next/link";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import {Activity,ArrowDownRight,Bot,ChevronDown,CircleHelp,Cloud,Database,ExternalLink,HardDrive,Layers3,Menu,Server,ShieldCheck,Users,Zap,X} from "lucide-react";
 const metrics=[["Total users","—","Data akun belum terhubung",Users],["Uptime","—","Menunggu monitoring server",Activity],["Premium accounts","—","Data langganan belum tersedia",ShieldCheck],["Premium bot users","—","Menunggu data bot",Bot],["Owner bots","—","Total bot milik owner",Layers3],["Total groups","—","Menunggu integrasi WhatsApp",Users]] as const;
 const menuGroups=[{title:"Server",items:["Pilih server","Beli server","Server aktif"]},{title:"Management",items:["Pengguna","Premium","Bot & grup"]},{title:"System",items:["Pengaturan","Dokumentasi","Bantuan"]}];
 function CpuIcon(){return <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3M9 9h6v6H9z"/></svg>}
 export default function Dashboard(){
  const[menu,setMenu]=useState(false),[notice,setNotice]=useState("");
+ useEffect(()=>{
+  if(!menu)return;
+  const previous=document.body.style.overflow;
+  document.body.style.overflow="hidden";
+  const onKeyDown=(event:KeyboardEvent)=>{if(event.key==="Escape")setMenu(false)};
+  window.addEventListener("keydown",onKeyDown);
+  return()=>{document.body.style.overflow=previous;window.removeEventListener("keydown",onKeyDown)};
+ },[menu]);
  function choose(label:string){setNotice(label+" sedang disiapkan. Fitur ini akan aktif setelah backend dan database tersedia.");setMenu(false)}
  return <main className="admin-page">
  <header className="admin-topbar glass"><Link href="/" className="brand"><span className="brand-mark"><Bot size={19}/></span>Jetavie<span className="brand-muted">404</span></Link><div className="admin-top-right"><span className="admin-live"><i/> SYSTEM PREVIEW</span><button className={"more-button "+(menu?"is-open":"")} onClick={()=>setMenu(!menu)} aria-label="Toggle navigation menu" aria-expanded={menu}><Menu size={23} strokeWidth={1.8}/></button></div></header>{menu&&<><button className="drawer-backdrop" aria-label="Close navigation menu" onClick={()=>setMenu(false)}/><aside className="admin-drawer glass" aria-label="Dashboard navigation"><div className="drawer-heading"><span>JETAVIE MENU</span><button className="drawer-close" onClick={()=>setMenu(false)} aria-label="Close menu"><X size={19}/></button></div>{menuGroups.map(group=><div className="dropdown-group" key={group.title}><small>{group.title}</small>{group.items.map(label=><button key={label} onClick={()=>choose(label)}>{label}{(label==="Beli server"||label==="Pilih server")&&<span>SOON</span>}</button>)}</div>)}</aside></>}
