@@ -265,3 +265,9 @@ button{touch-action:manipulation}
 @keyframes kyamzIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.kyamz-fab{right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px}.kyamz-fab-label{display:none}.kyamz-panel{right:10px;bottom:calc(84px + env(safe-area-inset-bottom));width:calc(100vw - 20px);height:min(590px,calc(100dvh - 112px));min-height:330px;border-radius:20px}}
 @media(prefers-reduced-motion:reduce){.kyamz-fab,.kyamz-panel{animation:none;transition:none}}
+
+/* Keep the page behind Kyamz from receiving touch/scroll gestures. */
+.kyamz-scroll-guard{position:fixed;inset:0;z-index:78;background:transparent;touch-action:none;overscroll-behavior:none}
+.kyamz-panel{z-index:79;touch-action:auto;overscroll-behavior:contain}
+.kyamz-messages{touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.kyamz-form input,.kyamz-form button,.kyamz-icon-button{touch-action:manipulation}
