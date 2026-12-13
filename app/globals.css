@@ -226,3 +226,16 @@ button{touch-action:manipulation}
 @keyframes drawerFade{from{opacity:0}to{opacity:1}}
 @media(max-width:700px){.admin-drawer{width:min(330px,88vw);padding:20px 17px calc(22px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.admin-drawer,.drawer-backdrop{animation:none}}
+
+/* Drawer stays fixed; the page behind it is scroll-locked while open. */
+.admin-drawer{overflow:hidden!important;overscroll-behavior:contain;touch-action:pan-y}
+.admin-drawer .dropdown-group{padding:12px 0}
+.admin-drawer .dropdown-group>button{min-height:39px}
+.drawer-backdrop{touch-action:none}
+@media(max-height:760px){
+ .admin-drawer{padding-top:15px!important;padding-bottom:15px!important}
+ .drawer-heading{padding-bottom:12px}
+ .admin-drawer .dropdown-group{padding:8px 0}
+ .admin-drawer .dropdown-group>small{padding-bottom:5px}
+ .admin-drawer .dropdown-group>button{min-height:34px}
+}
